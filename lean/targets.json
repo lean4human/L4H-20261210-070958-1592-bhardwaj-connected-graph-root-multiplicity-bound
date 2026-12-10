@@ -36,11 +36,11 @@
         "locator": "§5, Question 5.8 and the paragraph immediately preceding it, printed and PDF p. 16.",
         "path": "README.md",
         "prior_credit": "Bhardwaj, Chau, Ikram, Lather, Nanjangud, and Venugopal posed Question 5.8. TrureTuring formalized a refutation using a triangle with three private leaves attached to each vertex. The fixed result refutes the universal bound for finite connected simple graphs.",
-        "revision": "b0fbcc7130fb9e3fe2b2717974b0a8c6c440835d",
-        "sha256": "586b1f0a2674ffa5b6a6ab8d344369c194dedcfef4f14094b3dc83339888ed67"
+        "revision": "0c3070522503249ae008d2062fbdd75c1de5f836",
+        "sha256": "9b54f22142b4b9f5a8b1fb1804017256f14ebaa56c7ccf396448bf925e69acf5"
       },
       "state": "preparing",
-      "target_digest": "e5c2c542d17783b97762544dbc6ceaacbd6373d4f9ff0aa86cefe3cb8c9ed9ce"
+      "target_digest": "e0d0e95240bc825a2c2266dd794891c06c511d5f8d023fd4748aa9efa7649bf4"
     }
   }
 }
