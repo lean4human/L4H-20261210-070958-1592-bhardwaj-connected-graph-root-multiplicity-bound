@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders zero and one are excluded via the cardinality premise. A connected graph of order two is included.",
+      "clause": "graph-domain",
+      "conclusion": "These premises govern the same universal multiplicity inequality that follows the graph description in Question 5.8.",
+      "definitions": "Fintype V supplies a finite vertex set, SimpleGraph V supplies symmetric loopless adjacency, and G.Connected supplies connectivity.",
+      "dependencies": "Mathlib provides finite cardinality, simple graphs and graph connectivity. Classical decidability introduces no extra graph hypothesis.",
+      "hypotheses": "The two premises are connectivity and having at least two vertices. Fintype.card V is exactly the order n.",
+      "nonvacuity": "The graph consisting of a single edge on two vertices satisfies both premises and provides an admissible instance.",
+      "quantifiers": "For every finite vertex type V and every simple graph on V, the inequality applies if the graph meets both stated premises.",
+      "scope_and_credit": "Section 1, page 1 fixes finite simple graphs, and the six authors impose connectivity and order at least two in Question 5.8 on page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes the empty product one, and every nonempty subset contributes a term of strictly positive degree.",
+      "clause": "independence-polynomial",
+      "conclusion": "Grouping the monomials by degree gives exactly the independent-set counts from page 1 in the polynomial ring over the integers.",
+      "definitions": "The powerset filter selects independent sets. Multiplying one X per vertex gives the monomial with exponent the size of that subset.",
+      "dependencies": "The definition uses Mathlib powersets, independence, finite sums and products, and the indeterminate Polynomial.X.",
+      "hypotheses": "The graph vertex type is finite and the target uses Finset.univ for the vertex finset in the polynomial definition.",
+      "nonvacuity": "The constant coefficient one ensures that the polynomial is nonzero for every admissible graph.",
+      "quantifiers": "For an arbitrary graph in the stated domain the sum ranges over every independent subset of the full vertex set, once each.",
+      "scope_and_credit": "The single-monomial-per-set form transcribes the original authors’ coefficient definition and their explicit constant term on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If minus one is not a root the multiplicity is zero, as for the graph on two vertices with polynomial 1 + 2X.",
+      "clause": "minus-one-multiplicity",
+      "conclusion": "The natural-valued factor order is cast into the integers for the comparison, preserving the multiplicity defined in the manuscript.",
+      "definitions": "At the integer root minus one, the monic factor X − C(−1) equals X + 1. Mathlib rootMultiplicity measures that factor order.",
+      "dependencies": "The multiplicity is Mathlib Polynomial.rootMultiplicity evaluated at the integer minus one on the full independence polynomial.",
+      "hypotheses": "The constant coefficient one guarantees that the integer polynomial is nonzero. The graph need not have minus one as an actual root.",
+      "nonvacuity": "The exponent zero always gives a divisor and degree bounds the exponents because the polynomial is nonzero.",
+      "quantifiers": "For each graph the multiplicity is the greatest nonnegative exponent m for which the m-th power of the factor divides its polynomial.",
+      "scope_and_credit": "The paper introduces the multiplicity at minus one on page 2. The frozen text supplies its monic divisibility interpretation over the integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the ceiling minus one is zero. At odd order the exact quotient is rounded upward before subtraction.",
+      "clause": "ceiling-bound",
+      "conclusion": "The positive target compares the multiplicity with the proposed upper bound using ≤. Refutation must prove the negation of this universal assertion.",
+      "definitions": "The vertex count is cast from the naturals to the rationals before division by two. The integer ceiling is then taken before subtracting one.",
+      "dependencies": "The target needs Mathlib rational division, integer ceiling, root multiplicity and integer order. It does not assume Theorem 5.7.",
+      "hypotheses": "The graph is finite, simple and connected and its order is at least two. No value of its independence number or parity is assumed.",
+      "nonvacuity": "The single-edge graph is admissible and attains the bound zero, so the domain and comparison both have concrete instances.",
+      "quantifiers": "The bound is required for every graph satisfying both premises, uniformly over all finite orders at least two.",
+      "scope_and_credit": "Question 5.8 on page 16 is the statement under review. Theorem 5.7 gives context and the later TrureTuring refutation receives separate credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78b7db24b05e547386140200b09709dafb64b228333bdfa6f7c33389f5377479",
+  "repository": "lean4human/L4H-20261210-070958-1592-bhardwaj-connected-graph-root-multiplicity-bound",
+  "reviewer_operation": "site-review-its3qeBdjjVl_S4LuI5bwPxWmbJWKyVZEmBxtyls3mU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the full assertion in Question 5.8. They account for the finite simple graph convention and independence-polynomial definition on page 1, the root multiplicity on page 2, and the precise domain and universal upper bound on page 16. The two graph hypotheses and the positive direction of the question are preserved. Theorem 5.7 motivates the target, and the complete realizability classification remains a separate question.",
+  "source_digest": "586b1f0a2674ffa5b6a6ab8d344369c194dedcfef4f14094b3dc83339888ed67",
+  "target_id": "proposition"
+}
