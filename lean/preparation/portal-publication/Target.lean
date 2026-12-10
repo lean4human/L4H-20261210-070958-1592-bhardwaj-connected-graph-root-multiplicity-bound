@@ -1,13 +1,13 @@
 import Mathlib
 
 open Polynomial
-open scoped BigOperators
 
 /-- Sum one monomial per independent subset of the given vertices. -/
 noncomputable def Bhardwaj58.independencePolynomial {V : Type} [DecidableEq V]
-    (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : Finset V) : Polynomial ℤ :=
-  ∑ S ∈ vertices.powerset.filter (fun S => G.IsIndepSet (S : Set V)),
-    ∏ _v ∈ S, Polynomial.X
+    (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : Finset V) : Polynomial ℤ := by
+  classical
+  exact Finset.sum (vertices.powerset.filter (fun S : Finset V => G.IsIndepSet (S : Set V)))
+    (fun S => Finset.prod S (fun _v => (Polynomial.X : Polynomial ℤ)))
 
 def wishpool_target_prop : Prop := by
   classical

@@ -19,6 +19,27 @@ Om Prakash Bhardwaj, Trung Chau, Sayeed Ikram, Gargi Lather, Vasudeva Nanjangud,
 
 The multiplicity $\operatorname{mult}_{-1}P_G$ is the largest integer $m\ge 0$ for which $(x+1)^m$ divides $P_G(x)$ in $\mathbb{Z}[x]$.
 
+## Source attribution
+
+Authors: Om Prakash Bhardwaj, Trung Chau, Sayeed Ikram, Gargi Lather, Vasudeva Nanjangud, Chitra Venugopal
+
+Location: §5, Question 5.8 and the paragraph immediately preceding it, printed and PDF p. 16.
+
+Bhardwaj, Chau, Ikram, Lather, Nanjangud, and Venugopal posed Question 5.8. TrureTuring formalized a refutation using a triangle with three private leaves attached to each vertex. The fixed result refutes the universal bound for finite connected simple graphs.
+
+Previous manuscript commit: `b0fbcc7130fb9e3fe2b2717974b0a8c6c440835d`
+
+## 中文题面
+
+设 $G$ 是有 $n\ge 2$ 个顶点的有限连通简单图。它的独立多项式为
+$$
+P_G(x)=\sum_{\substack{S\subseteq V(G)\\ S\text{ 为独立集}}}x^{|S|},
+$$
+其中空独立集贡献一项 $1$。是否每个这样的图都满足
+$$
+\operatorname{mult}_{-1}P_G\le \left\lceil\frac{n}{2}\right\rceil-1?
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
