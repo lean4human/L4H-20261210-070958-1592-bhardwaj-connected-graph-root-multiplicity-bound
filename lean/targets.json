@@ -24,6 +24,30 @@
           "value": "若所提上界成立，定理 5.7 给出的可实现数对便穷尽每种顶点数下的所有可能。数对的两项分别是连通图独立多项式的负一根重数及该图的独立数。"
         }
       },
+      "review": {
+        "boundary_cases": "The order condition excludes zero and one and includes two. A non-root has multiplicity zero, and the ceiling accounts for odd as well as even orders.",
+        "correspondence": {
+          "conclusion": "The positive target states that the multiplicity is at most the integer ceiling of half the vertex count, minus one.",
+          "correspondence": "Grouping the full powerset sum by cardinality yields the coefficients in the paper. The same root and the exact rational quotient give the required integer comparison.",
+          "definitions": "The coefficient of each degree counts independent sets of that size. The multiplicity is the exponent of the monic factor X + 1 over the integers.",
+          "hypotheses": "Graphs are finite and simple throughout the paper. Connectivity and the lower bound on the vertex count are explicit premises in the question.",
+          "reviewer": "site-review-its3qeBdjjVl_S4LuI5bwPxWmbJWKyVZEmBxtyls3mU",
+          "scope": "The audited proposition is the universal bound in Question 5.8. The classification of all realizable pairs and the boundary extremum are separately posed.",
+          "source_statement": "Question 5.8 on page 16 asks about connected graphs of order at least two. Pages 1 and 2 give the finite simple graph convention, the polynomial and the multiplicity notation."
+        },
+        "dependencies": "The frozen target uses Mathlib and locally defines the independent-set sum. The separate disproof submission cites the fixed TrureTuring result.",
+        "domains": "The graphs have arbitrary finite vertex types. The independence polynomial lies in the integer polynomial ring and the final comparison is between integers.",
+        "evidence": {
+          "audit_sha256": "d6925e47d0ce2c1145d738fb8d631d4cf3123941c5479edbdd7ca9b31e262091",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78b7db24b05e547386140200b09709dafb64b228333bdfa6f7c33389f5377479"
+        },
+        "nonvacuity": "The graph with two vertices and a single edge is admissible. Its polynomial has constant term one and multiplicity zero at minus one.",
+        "preparer": "site-publication-b0fbcc7130fb9e3fe2b2717974b0a8c6c440835d",
+        "reviewer": "site-review-its3qeBdjjVl_S4LuI5bwPxWmbJWKyVZEmBxtyls3mU",
+        "source_sha256": "586b1f0a2674ffa5b6a6ab8d344369c194dedcfef4f14094b3dc83339888ed67",
+        "target_digest": "e5c2c542d17783b97762544dbc6ceaacbd6373d4f9ff0aa86cefe3cb8c9ed9ce"
+      },
       "source": {
         "authors": [
           "Om Prakash Bhardwaj",
@@ -39,7 +63,7 @@
         "revision": "b0fbcc7130fb9e3fe2b2717974b0a8c6c440835d",
         "sha256": "586b1f0a2674ffa5b6a6ab8d344369c194dedcfef4f14094b3dc83339888ed67"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e5c2c542d17783b97762544dbc6ceaacbd6373d4f9ff0aa86cefe3cb8c9ed9ce"
     }
   }
