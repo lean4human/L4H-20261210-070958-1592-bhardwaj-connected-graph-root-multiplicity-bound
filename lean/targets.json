@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-070958-1592-bhardwaj-connected-graph-root-multiplicity-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite connected simple graph on $n\\ge 2$ vertices. Its independence polynomial is\n$$\nP_G(x)=\\sum_{S\\subseteq V(G),\\,S\\text{ independent}} x^{|S|},\n$$\nwhere the empty independent set contributes $1$. Is it true that every such graph satisfies\n$$\n\\operatorname{mult}_{-1}P_G\\le \\left\\lceil\\frac{n}{2}\\right\\rceil-1?\n$$",
+          "title": "Bhardwaj et al.’s Question 5.8 on the multiplicity of −1 in independence polynomials",
+          "value": "The proposed upper bound would make the realization set in Theorem 5.7 exact for every order. The associated pair consists of the multiplicity at minus one and the independence number of a connected graph."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $n\\ge 2$ 个顶点的有限连通简单图。它的独立多项式为\n$$\nP_G(x)=\\sum_{\\substack{S\\subseteq V(G)\\\\ S\\text{ 为独立集}}}x^{|S|},\n$$\n其中空独立集贡献一项 $1$。是否每个这样的图都满足\n$$\n\\operatorname{mult}_{-1}P_G\\le \\left\\lceil\\frac{n}{2}\\right\\rceil-1?\n$$",
+          "title": "Bhardwaj 等人第 5.8 问中的独立多项式负一根重数上界",
+          "value": "若所提上界成立，定理 5.7 给出的可实现数对便穷尽每种顶点数下的所有可能。数对的两项分别是连通图独立多项式的负一根重数及该图的独立数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Om Prakash Bhardwaj",
+          "Trung Chau",
+          "Sayeed Ikram",
+          "Gargi Lather",
+          "Vasudeva Nanjangud",
+          "Chitra Venugopal"
+        ],
+        "locator": "§5, Question 5.8 and the paragraph immediately preceding it, printed and PDF p. 16.",
+        "path": "README.md",
+        "prior_credit": "Bhardwaj, Chau, Ikram, Lather, Nanjangud, and Venugopal posed Question 5.8. TrureTuring formalized a refutation using a triangle with three private leaves attached to each vertex. The fixed result refutes the universal bound for finite connected simple graphs.",
+        "revision": "b0fbcc7130fb9e3fe2b2717974b0a8c6c440835d",
+        "sha256": "586b1f0a2674ffa5b6a6ab8d344369c194dedcfef4f14094b3dc83339888ed67"
+      },
+      "state": "preparing",
+      "target_digest": "e5c2c542d17783b97762544dbc6ceaacbd6373d4f9ff0aa86cefe3cb8c9ed9ce"
+    }
+  }
 }
