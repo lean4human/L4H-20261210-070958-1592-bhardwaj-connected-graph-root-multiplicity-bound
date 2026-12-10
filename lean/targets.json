@@ -24,6 +24,30 @@
           "value": "若所提上界成立，定理 5.7 给出的可实现数对便穷尽每种顶点数下的所有可能。数对的两项分别是连通图独立多项式的负一根重数及该图的独立数。"
         }
       },
+      "review": {
+        "boundary_cases": "Order two and both parities are admitted. The empty set contributes 1, so the polynomial is nonzero, and a nonroot has multiplicity zero.",
+        "correspondence": {
+          "conclusion": "The integer multiplicity at minus one is at most the ceiling of the rational half of the vertex count, minus one.",
+          "correspondence": "The vertex count, independent-set sum, ring, root and ceiling agree in the frozen manuscript and Lean target. The yes-or-no question is registered as its positive universal proposition.",
+          "definitions": "Pages 1–2 define the independence polynomial by independent-set counts and specify the root minus one. Lean sums an integer monomial per independent subset and uses Mathlib rootMultiplicity.",
+          "hypotheses": "The graph is finite, simple and connected with at least two vertices. The question applies to all independence numbers and both parities.",
+          "reviewer": "site-review-mrns5i1a6IN_YuOou_VNtzwg_eBaB7FJRFx3FNkcfbI",
+          "scope": "The target covers the complete Question 5.8. Full pair classification, fixed-independence-number bounds and the adjacent-pair extremum are distinct results or questions.",
+          "source_statement": "Question 5.8 on page 16 asks whether every connected graph of order at least two satisfies the upper bound. The convention of finite simple graphs is on page 1."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines its independent-set sum locally. Solution.lean imports the separately pinned Trureturing development for the negation.",
+        "domains": "SimpleGraph takes a finite vertex type V and describes an undirected loopless graph. Polynomial coefficients and the final comparison are integral. The quotient inside the ceiling is rational.",
+        "evidence": {
+          "audit_sha256": "083978ea71bf352e5f3ade9589de78c0e2ce7004cfccebcaa0b18131d1e9dc5d",
+          "owner_pull_request": 2,
+          "proposal_sha256": "50ee0e51ecdf971b99c25dce04bf10ac0a66fb2e9b916069e34a9b63f1682218"
+        },
+        "nonvacuity": "The two-vertex graph with one edge meets both premises. The cited connected corona of order twelve meets them and violates the inequality.",
+        "preparer": "site-publication-0c3070522503249ae008d2062fbdd75c1de5f836",
+        "reviewer": "site-review-mrns5i1a6IN_YuOou_VNtzwg_eBaB7FJRFx3FNkcfbI",
+        "source_sha256": "9b54f22142b4b9f5a8b1fb1804017256f14ebaa56c7ccf396448bf925e69acf5",
+        "target_digest": "e0d0e95240bc825a2c2266dd794891c06c511d5f8d023fd4748aa9efa7649bf4"
+      },
       "source": {
         "authors": [
           "Om Prakash Bhardwaj",
@@ -39,7 +63,7 @@
         "revision": "0c3070522503249ae008d2062fbdd75c1de5f836",
         "sha256": "9b54f22142b4b9f5a8b1fb1804017256f14ebaa56c7ccf396448bf925e69acf5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e0d0e95240bc825a2c2266dd794891c06c511d5f8d023fd4748aa9efa7649bf4"
     }
   }
