@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order two is included, and orders zero and one are excluded. Disconnected graphs impose no obligation.",
+      "clause": "graph-domain",
+      "conclusion": "Each graph satisfying both antecedents is tested against the same upper bound on its own polynomial.",
+      "definitions": "Fintype.card counts vertices, and Mathlib SimpleGraph is an undirected loopless graph on the given vertex type.",
+      "dependencies": "Mathlib Fintype and SimpleGraph supply the finite vertex domain, adjacency and connectivity without an external theorem.",
+      "hypotheses": "The order condition 2 ≤ Fintype.card V and G.Connected are explicit antecedents, as in Question 5.8.",
+      "nonvacuity": "The connected two-vertex graph with one edge instantiates both premises, as does the twelve-vertex witness.",
+      "quantifiers": "The universal binders range over a vertex type with a Fintype instance and every SimpleGraph on that type.",
+      "scope_and_credit": "Page 1 fixes finite simple graphs globally. The six authors require connectivity and order at least two on page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set passes the independence filter and contributes the empty product 1. Other subsets have positive degree.",
+      "clause": "independence-polynomial",
+      "conclusion": "Grouping the integer monomials by exponent gives the source coefficient equal to the number of independent sets of that size.",
+      "definitions": "IsIndepSet filters the subsets. Finset.prod multiplies one copy of X per selected vertex, and Finset.sum adds the monomials.",
+      "dependencies": "The finite sum and product use Mathlib and classical decidability for the filter. The deciders impose no extra premise.",
+      "hypotheses": "The target passes Finset.univ of the quantified Fintype, so the domain consists of all vertices.",
+      "nonvacuity": "The constant term is 1 for every graph, so this integer polynomial is always nonzero.",
+      "quantifiers": "The filtered powerset ranges exactly once over each independent subset of the given vertex domain.",
+      "scope_and_credit": "Section 1, page 1, gives the polynomial by counting independent sets of each size. The Lean definition sums over those sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If minus one is not a root the multiplicity is zero. No condition assumes positive multiplicity.",
+      "clause": "multiplicity-at-negative-one",
+      "conclusion": "The coercion to integers preserves the nonnegative multiplicity for comparison with the integer upper bound.",
+      "definitions": "Mathlib rootMultiplicity at minus one measures the exponent of the monic linear factor X plus 1 of the nonzero integer polynomial.",
+      "dependencies": "Mathlib Polynomial.rootMultiplicity is applied over the integer coefficient ring to the independence polynomial of the preceding clause.",
+      "hypotheses": "The full-vertex polynomial has constant term 1, which supplies nonzeroness under the stated hypotheses.",
+      "nonvacuity": "The two-vertex connected graph has polynomial 1 plus 2x with nonzero value at minus one, illustrating multiplicity zero.",
+      "quantifiers": "For every graph that satisfies the hypotheses, the quantity is the multiplicity at the single integer minus one.",
+      "scope_and_credit": "Page 2 names multiplicity at x equal to minus one. The manuscript spells out the equivalent monic factor divisibility condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is zero at order two. At odd order two k plus one it is k, and at even order two k it is k minus one.",
+      "clause": "universal-ceiling-bound",
+      "conclusion": "The non-strict inequality bounds multiplicity by the ceiling of half the order, with subtraction of one outside the ceiling.",
+      "definitions": "The vertex count is cast to the rationals before division by two. The ceiling and resulting comparison are integral.",
+      "dependencies": "Mathlib and the local polynomial definition suffice to express the positive target. The separately pinned result is used to refute it.",
+      "hypotheses": "The bound depends only on graph order, without hypotheses on parity, independence number, tree structure or presence of the root.",
+      "nonvacuity": "The cited connected graph of order twelve has multiplicity six and upper bound five, witnessing the negation of the universal bound.",
+      "quantifiers": "The positive target quantifies all finite vertex types and all simple graphs satisfying the two antecedents.",
+      "scope_and_credit": "The six authors posed Question 5.8 on page 16. The separate Trureturing citation credits the later fixed formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "50ee0e51ecdf971b99c25dce04bf10ac0a66fb2e9b916069e34a9b63f1682218",
+  "repository": "lean4human/L4H-20261210-070958-1592-bhardwaj-connected-graph-root-multiplicity-bound",
+  "reviewer_operation": "site-review-mrns5i1a6IN_YuOou_VNtzwg_eBaB7FJRFx3FNkcfbI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 16 poses a single universal inequality with connectivity and order at least two. Page 1 supplies the finite simple graph convention and the independent-set coefficients, including the constant 1. Page 2 fixes the root at minus one. The four anchored clauses account for the entire positive proposition. Pages 3 and 16 explain how it relates to the proposed equality for the realization set. The other classification and extremum questions are separate.",
+  "source_digest": "9b54f22142b4b9f5a8b1fb1804017256f14ebaa56c7ccf396448bf925e69acf5",
+  "target_id": "proposition"
+}

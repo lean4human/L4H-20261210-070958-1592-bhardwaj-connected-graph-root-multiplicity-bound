@@ -1,0 +1,98 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite connected simple graph on $n\\ge 2$ vertices. Its independence polynomial is",
+      "id": "graph-domain",
+      "lean_fragment": "  exact ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    2 ≤ Fintype.card V → G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_G(x)=\\sum_{S\\subseteq V(G),\\,S\\text{ independent}} x^{|S|},\n$$\nwhere the empty independent set contributes $1$. Is it true that every such graph satisfies",
+      "id": "independence-polynomial",
+      "lean_fragment": "noncomputable def Bhardwaj58.independencePolynomial {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : Finset V) : Polynomial ℤ := by\n  classical\n  exact Finset.sum (vertices.powerset.filter (fun S : Finset V => G.IsIndepSet (S : Set V)))\n    (fun S => Finset.prod S (fun _v => (Polynomial.X : Polynomial ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The multiplicity $\\operatorname{mult}_{-1}P_G$ is the largest integer $m\\ge 0$ for which $(x+1)^m$ divides $P_G(x)$ in $\\mathbb{Z}[x]$.",
+      "id": "multiplicity-at-negative-one",
+      "lean_fragment": "      (rootMultiplicity (-1 : ℤ) (Bhardwaj58.independencePolynomial G Finset.univ) : ℤ) ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the empty independent set contributes $1$. Is it true that every such graph satisfies\n$$\n\\operatorname{mult}_{-1}P_G\\le \\left\\lceil\\frac{n}{2}\\right\\rceil-1?\n$$",
+      "id": "universal-ceiling-bound",
+      "lean_fragment": "  exact ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    2 ≤ Fintype.card V → G.Connected →\n      (rootMultiplicity (-1 : ℤ) (Bhardwaj58.independencePolynomial G Finset.univ) : ℤ) ≤\n        ⌈(Fintype.card V : ℚ) / 2⌉ - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c3070522503249ae008d2062fbdd75c1de5f836",
+  "reading": {
+    "en": {
+      "contribution": "The target records the positive universal statement in Question 5.8. The cited Trureturing refutation supplies a connected graph of order twelve and multiplicity six against a proposed bound of five.",
+      "credit": "Om Prakash Bhardwaj, Trung Chau, Sayeed Ikram, Gargi Lather, Vasudeva Nanjangud and Chitra Venugopal posed Question 5.8 in arXiv:2607.08480v1, §5, page 16. Trureturing supplied the later fixed Lean refutation.",
+      "motivation": "The authors study the pairs of multiplicity at minus one and independence number attainable by a connected graph of a given order. The proposed upper bound would make the realization bound in Theorem 5.7 exact.",
+      "statement": "Let $G$ be a finite connected simple graph on $n\\ge 2$ vertices. Its independence polynomial is\n$$\nP_G(x)=\\sum_{S\\subseteq V(G),\\,S\\text{ independent}} x^{|S|},\n$$\nwhere the empty independent set contributes $1$. Is it true that every such graph satisfies\n$$\n\\operatorname{mult}_{-1}P_G\\le \\left\\lceil\\frac{n}{2}\\right\\rceil-1?\n$$",
+      "title": "Bhardwaj et al.’s Question 5.8 on the multiplicity of −1 in independence polynomials"
+    },
+    "zh": {
+      "contribution": "本目标登记第 5.8 问的全称不等式。引文所列的 Trureturing 反例有十二个顶点，负一根重数为六，所问上界为五。",
+      "credit": "Om Prakash Bhardwaj、Trung Chau、Sayeed Ikram、Gargi Lather、Vasudeva Nanjangud 和 Chitra Venugopal 在 arXiv:2607.08480v1 第 16 页提出第 5.8 问。固定版本的后续 Lean 否证归功于 Trureturing。",
+      "motivation": "作者研究给定顶点数的连通图可实现哪些负一根重数与独立数数对。若所问上界成立，定理 5.7 给出的可实现数对便穷尽各阶的可能性。",
+      "statement": "设 $G$ 是有 $n\\ge 2$ 个顶点的有限连通简单图。它的独立多项式为\n$$\nP_G(x)=\\sum_{\\substack{S\\subseteq V(G)\\\\ S\\text{ 为独立集}}}x^{|S|},\n$$\n其中空独立集贡献一项 $1$。是否每个这样的图都满足\n$$\n\\operatorname{mult}_{-1}P_G\\le \\left\\lceil\\frac{n}{2}\\right\\rceil-1?\n$$",
+      "title": "Bhardwaj 等人第 5.8 问中的独立多项式负一根重数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-070958-1592-bhardwaj-connected-graph-root-multiplicity-bound",
+  "review_scope": {
+    "boundary_cases": "Order two and both parities are admitted. The empty set contributes 1, so the polynomial is nonzero, and a nonroot has multiplicity zero.",
+    "correspondence": {
+      "conclusion": "The integer multiplicity at minus one is at most the ceiling of the rational half of the vertex count, minus one.",
+      "correspondence": "The vertex count, independent-set sum, ring, root and ceiling agree in the frozen manuscript and Lean target. The yes-or-no question is registered as its positive universal proposition.",
+      "definitions": "Pages 1–2 define the independence polynomial by independent-set counts and specify the root minus one. Lean sums an integer monomial per independent subset and uses Mathlib rootMultiplicity.",
+      "hypotheses": "The graph is finite, simple and connected with at least two vertices. The question applies to all independence numbers and both parities.",
+      "reviewer": "site-review-mrns5i1a6IN_YuOou_VNtzwg_eBaB7FJRFx3FNkcfbI",
+      "scope": "The target covers the complete Question 5.8. Full pair classification, fixed-independence-number bounds and the adjacent-pair extremum are distinct results or questions.",
+      "source_statement": "Question 5.8 on page 16 asks whether every connected graph of order at least two satisfies the upper bound. The convention of finite simple graphs is on page 1."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines its independent-set sum locally. Solution.lean imports the separately pinned Trureturing development for the negation.",
+    "domains": "SimpleGraph takes a finite vertex type V and describes an undirected loopless graph. Polynomial coefficients and the final comparison are integral. The quotient inside the ceiling is rational.",
+    "nonvacuity": "The two-vertex graph with one edge meets both premises. The cited connected corona of order twelve meets them and violates the inequality.",
+    "preparer": "site-publication-0c3070522503249ae008d2062fbdd75c1de5f836",
+    "reviewer": "site-review-mrns5i1a6IN_YuOou_VNtzwg_eBaB7FJRFx3FNkcfbI",
+    "source_sha256": "9b54f22142b4b9f5a8b1fb1804017256f14ebaa56c7ccf396448bf925e69acf5",
+    "target_digest": "e0d0e95240bc825a2c2266dd794891c06c511d5f8d023fd4748aa9efa7649bf4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Om Prakash Bhardwaj",
+      "Trung Chau",
+      "Sayeed Ikram",
+      "Gargi Lather",
+      "Vasudeva Nanjangud",
+      "Chitra Venugopal"
+    ],
+    "locator": "§5, Question 5.8 and the paragraph immediately preceding it, printed and PDF p. 16.",
+    "path": "README.md",
+    "prior_credit": "Bhardwaj, Chau, Ikram, Lather, Nanjangud, and Venugopal posed Question 5.8. TrureTuring formalized a refutation using a triangle with three private leaves attached to each vertex. The fixed result refutes the universal bound for finite connected simple graphs.",
+    "revision": "0c3070522503249ae008d2062fbdd75c1de5f836",
+    "sha256": "9b54f22142b4b9f5a8b1fb1804017256f14ebaa56c7ccf396448bf925e69acf5"
+  },
+  "source_digest": "9b54f22142b4b9f5a8b1fb1804017256f14ebaa56c7ccf396448bf925e69acf5",
+  "sources": {
+    "README.md": {
+      "sha256": "9b54f22142b4b9f5a8b1fb1804017256f14ebaa56c7ccf396448bf925e69acf5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- Sum one monomial per independent subset of the given vertices. -/\nnoncomputable def Bhardwaj58.independencePolynomial {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : Finset V) : Polynomial ℤ := by\n  classical\n  exact Finset.sum (vertices.powerset.filter (fun S : Finset V => G.IsIndepSet (S : Set V)))\n    (fun S => Finset.prod S (fun _v => (Polynomial.X : Polynomial ℤ)))\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    2 ≤ Fintype.card V → G.Connected →\n      (rootMultiplicity (-1 : ℤ) (Bhardwaj58.independencePolynomial G Finset.univ) : ℤ) ≤\n        ⌈(Fintype.card V : ℚ) / 2⌉ - 1\n",
+    "state": "preparing",
+    "target_digest": "e0d0e95240bc825a2c2266dd794891c06c511d5f8d023fd4748aa9efa7649bf4"
+  },
+  "target_id": "proposition"
+}
